@@ -1,5 +1,5 @@
 import {formatRelativeTime} from "../../utils/formatRelativeTime"
-import { getImageUrl } from "../../../utils/imageUrl";
+import { getImageUrl } from "../../utils/imageUrl";
 const Modal = ({ open, onClose ,createdBy,createdAt, children }) => {
   if (!open) return null;
 
