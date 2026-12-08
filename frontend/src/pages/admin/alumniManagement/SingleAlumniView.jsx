@@ -15,6 +15,7 @@ import {
 import api from "../../../api/axios";
 import { formatDate } from "../../../utils/formatDate";
 import Loader from "../../../components/common/Loader";
+import { getImageUrl } from "../../../utils/imageUrl";
 
 const SingleAlumniView = () => {
   const [profile, setProfile] = useState(null);
@@ -74,7 +75,7 @@ const SingleAlumniView = () => {
             <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full overflow-hidden bg-gray-200">
               {profile.profilePic ? (
                 <img
-                  src={`http://localhost:3000${profile.profilePic}`}
+                  src={getImageUrl(profile.profilePic)}
                   alt="Profile"
                   className="w-full h-full object-cover"
                 />

@@ -1,38 +1,3 @@
-// import { useNavigate } from "react-router-dom";
-
-// const RoleSelect = () => {
-//   const navigate = useNavigate();
-
-//   const handleSelect = (role) => {
-//     navigate(`/auth/${role}`);
-//   };
-
-//   return (
-//     <div className="min-h-screen flex items-center justify-center bg-gray-100">
-//       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md text-center">
-//         <h1 className="text-2xl font-bold mb-6">Choose your role</h1>
-
-//         <div className="flex flex-col gap-4">
-//           <button
-//             onClick={() => handleSelect("admin")}
-//             className="py-3 rounded bg-black text-white hover:opacity-90"
-//           >
-//             Admin
-//           </button>
-
-//           <button
-//             onClick={() => handleSelect("alumni")}
-//             className="py-3 rounded bg-blue-600 text-white hover:opacity-90"
-//           >
-//             Alumni
-//           </button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default RoleSelect;
 
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";

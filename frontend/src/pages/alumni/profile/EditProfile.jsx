@@ -6,7 +6,7 @@ import ImageCropModal from "../../../components/common/ImageCropModal";
 import { useImageCrop } from "../../../hooks/useImageCrop";
 import { FaPhoneAlt, FaUser, FaGraduationCap } from "react-icons/fa";
 import { motion } from "framer-motion";
-
+import { getImageUrl } from "../../../utils/imageUrl";
 
 /* ===================== STYLES ===================== */
 // const inputClass ="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500";
@@ -127,22 +127,6 @@ const handleImageChange = (e) => {
   // 🔥 IMPORTANT
   e.target.value = null;
 };
-
-// const applyCrop = async () => {
-//   if (!croppedAreaPixels) {
-//     return toast.error("Move crop box before applying!");
-//   }
-//   try {
-//     const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels);
-//     const uniqueFile = new File([croppedBlob], `${uuidv4()}.jpeg`, { type: "image/jpeg" });
-//     setSelectedFile(uniqueFile);
-//     setPreviewImage(URL.createObjectURL(uniqueFile));
-//     setCropModal(false);
-//   } catch (err) {
-//     console.error(err);
-//     toast.error("Failed to crop image");
-//   }
-// };
 
 
 // Remove current image
@@ -322,7 +306,7 @@ return (
                 <img
                   src={
                     cropper.preview ||
-                    `http://localhost:3000${form.profilePic}`
+                    getImageUrl(form.profilePic)
                   }
                   alt="Profile"
                   className="w-full h-full object-cover"

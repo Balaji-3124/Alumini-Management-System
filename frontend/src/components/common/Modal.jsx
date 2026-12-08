@@ -1,5 +1,5 @@
 import {formatRelativeTime} from "../../utils/formatRelativeTime"
-
+import { getImageUrl } from "../../../utils/imageUrl";
 const Modal = ({ open, onClose ,createdBy,createdAt, children }) => {
   if (!open) return null;
 
@@ -21,7 +21,7 @@ const Modal = ({ open, onClose ,createdBy,createdAt, children }) => {
             <div className="mt-auto pt-3 flex items-center gap-3">
             {createdBy?.profilePic && (
                 <img
-                src={`http://localhost:3000${createdBy.profilePic}`}
+                src={getImageUrl(createdBy.profilePic)}
                 alt={createdBy.name}
                 className="w-8 h-8 rounded-full object-cover"
                 />

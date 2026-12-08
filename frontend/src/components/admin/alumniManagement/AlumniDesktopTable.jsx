@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaCheckCircle, FaTrash } from "react-icons/fa";
+import { getImageUrl } from "../../../utils/imageUrl";
 
 const AlumniDesktopTable = ({ alumni, onApprove, onDelete }) => {
   return (
@@ -22,7 +23,7 @@ const AlumniDesktopTable = ({ alumni, onApprove, onDelete }) => {
                   <div className="order-2 mt-auto flex items-center gap-1.5">
                     {a.profilePic && (
                       <img
-                        src={`http://localhost:3000${a.profilePic}`}
+                        src={getImageUrl(a.profilePic)}
                         alt={a.name}
                         className="w-7 h-7 rounded-full object-cover"
                       />

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaCheckCircle, FaTrash, FaChevronDown, FaEye } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { getImageUrl } from "../../../utils/imageUrl";
 
 const AlumniMobileCards = ({ alumni, onApprove, onDelete }) => {
   const [openId, setOpenId] = useState(null);
@@ -39,7 +40,7 @@ const AlumniMobileCards = ({ alumni, onApprove, onDelete }) => {
                   <div className="order-2 mt-auto flex items-center gap-1.5">
                     {a.profilePic && (
                       <img
-                        src={`http://localhost:3000${a.profilePic}`}
+                        src={getImageUrl(a.profilePic)}
                         alt={a.name}
                         className="w-12 h-12 rounded-full object-cover"
                       />

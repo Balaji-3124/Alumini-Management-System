@@ -3,6 +3,7 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { formatRelativeTime } from "../../../utils/formatRelativeTime";
+import { getImageUrl } from "../../../utils/imageUrl";
 
 const cardMotion = {
   hidden: { opacity: 0, y: 12, scale: 0.98 },
@@ -57,7 +58,7 @@ const JobCard = ({ job }) => {
       {job.image && (
         <div className="overflow-hidden w-full aspect-[16/9]">
           <img
-            src={`http://localhost:3000${job.image}`}
+            src={getImageUrl(job.image)}
             alt={job.title}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -99,7 +100,7 @@ const JobCard = ({ job }) => {
         <div className="order-2 mt-auto pt-3 flex items-center gap-3">
           {job.createdBy?.profilePic && (
             <img
-              src={`http://localhost:3000${job.createdBy.profilePic}`}
+              src={getImageUrl(job.createdBy.profilePic)}
               alt={job.createdBy.name}
               className="w-8 h-8 rounded-full object-cover"
             />
